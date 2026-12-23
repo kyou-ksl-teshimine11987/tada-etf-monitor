@@ -1,2 +1,7 @@
-# ETF Monitor 2.1
-旧版のJSONをバックアップし、index.html と sw.js を既存GitHubのルートに上書き。旧保存キー維持。NASDAQ100等の取得はFREDのCSVを利用。異常値・急変・古い観測日・系列不一致は拒否し前回値保持、購入判定保留。SOXとETFは手動。公式日程リンクとICS作成、損益試算を追加。自動発注・バックグラウンド通知なし。閾値は暫定固定値（コード内 limits）。実機・外部接続未試験。
+# ETF Monitor 2.2
+1. Back up JSON on Xperia.
+2. Upload root files to existing main branch. Create scripts/update_market.py and .github/workflows/update_market.yml using GitHub Add file / Create new file if folders cannot be uploaded.
+3. Settings > Pages > Source > GitHub Actions (not Deploy from a branch).
+4. Actions > Update market and publish ETF Monitor > Run workflow > main > Run workflow.
+5. Wait for green status, reload existing URL.
+Data: FRED daily observations, not live. SOX and ETF prices manual. No API key or paid service. Scheduled times JST 07:15,08:30,12:15,16:00,21:15; delays possible. Error records block buying; manually verify official data. Public files contain default settings; do not upload personal backups. No push notifications. External network and Android not tested.
