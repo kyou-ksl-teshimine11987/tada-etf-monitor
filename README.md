@@ -1,3 +1,3 @@
-# ETF Monitor 2.3
-更新前に端末でJSON保存。ZIP内の index.html、sw.js、README.md をリポジトリ直下に上書き。scripts/update_market.py は同じ階層に上書き。既存の manifest.json、icon.svg、market.json、.github/workflows/update_market.yml は変更不要。Actions の Run workflow を実行し、緑色になったらアプリを再読み込み。
-FREDの観測日はUTC暦日で統一。5日以内は取得許容条件であり、最新取引日の保証ではない。ドル円とETFの直近値は手動で確認し、15分有効ボタンを押す。最新終値とリスク条件の確認も必要。起動時と画面表示中5分ごとに公開JSONを確認。同一生成日時は再適用しない。SOX・ETFの自動取得、プッシュ通知は未実装。既存の保存キーを維持。外部接続・実機は未試験。
+# ETF Monitor 2.4
+更新前にJSONバックアップ。index.html、sw.js、README.md をルートに上書き。scripts/update_market.py と .github/workflows/update_market.yml を同じ場所に上書き。既存のPages設定は維持。ActionsでRun workflow。
+SOXはFRED NASDAQSOX。データに著作権があるため公開再配布の許諾を取得するまでは自動公開を無効にしています。許諾確認後のみ Settings > Secrets and variables > Actions > Variables に ALLOW_SOX_PUBLICATION=true を設定すると取得対象に追加。通常はFREDサイトでCSVをダウンロードしてアプリの指数チャート内から端末内取込（公開されません）、または手入力。国内ETFはSBI証券から手入力。J-Quants無料枠は12週間遅延、Stooq無料データは2027年1月終了予定。最新価格確認15分ルールを維持。既存FRED系列についても公開配信権を確認して使用してください。チャートは観測値ベースで5/20/60件、移動平均5/20件。実機・外部ネットワーク未試験。自動発注なし。
