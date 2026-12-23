@@ -1,2 +1,2 @@
-# tada-etf-monitor
-ETF Investment Monitor
+# ETF Monitor
+Upload these files to repository root. Settings > Pages > Deploy from a branch > main > /(root). Manual quotes only. Personal records stay in browser storage. Import ICS in Google Calendar. No background data monitoring or push notifications. Prices and trade records exclude fees and taxes. Default parameters are public if uploaded; edit or replace with generic values if desired.
