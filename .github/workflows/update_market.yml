@@ -42,6 +42,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
       - name: Market monitor notification
+        if: github.event_name != 'push'
         continue-on-error: true
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
