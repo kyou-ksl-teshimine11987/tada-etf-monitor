@@ -1,2 +1,2 @@
-# ETF Monitor
-Upload these files to repository root. Settings > Pages > Deploy from a branch > main > /(root). Manual quotes only. Personal records stay in browser storage. Import ICS in Google Calendar. No background data monitoring or push notifications. Prices and trade records exclude fees and taxes. Default parameters are public if uploaded; edit or replace with generic values if desired.
+# ETF Monitor 2.0
+既存リポジトリのルートに index.html と sw.js を上書き。先に旧版のJSONバックアップを保存。保存キーは旧版と同じ。公開完了後再読み込み。無料取得ボタンはFREDのCSVへの直接アクセスを試みます。CORS等で失敗する場合は手入力。観測日はリアルタイムではありません。SOX・国内ETFは手入力。通知・バックグラウンド監視は未実装。テストボタンは参考計算のみ（実資産を変更しない）。税・手数料なし。
