@@ -20,13 +20,13 @@ def parse(text, series, today):
     if not 0<=(today-d).days<=5: raise ValueError(f'Stale or future observation: {d}')
     change=v-pv if series=='DGS10' else (v/pv-1)*100
     if abs(change)>max_change: raise ValueError(f'Large move: {change:.2f} on {d}')
-    return dict(status='ok',series=series,date=str(d),value=v,previous_date=str(pd),previous_value=pv,change=change,source='FRED')
+    return dict(status='ok',series=series,date=str(d),value=v,previous_date=str(pd),previous_value=pv,change=change,source='FRED',history=[dict(date=str(d0),value=v0) for d0,v0 in sorted(rows.items())[-20:]])
 def main():
     now=datetime.now(timezone.utc); today=now.date(); result={}
     for series in LIMITS:
         try:
-            url='https://fred.stlouisfed.org/graph/fredgraph.csv?'+urllib.parse.urlencode({'id':series,'cosd':str(today-timedelta(days=21))})
-            req=urllib.request.Request(url,headers={'User-Agent':'ETFMonitor/2.2','Accept':'text/csv'})
+            url='https://fred.stlouisfed.org/graph/fredgraph.csv?'+urllib.parse.urlencode({'id':series,'cosd':str(today-timedelta(days=40))})
+            req=urllib.request.Request(url,headers={'User-Agent':'ETFMonitor/2.3','Accept':'text/csv'})
             with urllib.request.urlopen(req,timeout=25) as response: text=response.read(1000000).decode('utf-8-sig')
             result[series]=parse(text,series,today)
         except Exception as ex: result[series]=dict(status='error',series=series,error=str(ex)[:250])
