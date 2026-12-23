@@ -1,0 +1,41 @@
+name: Update market and publish ETF Monitor
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '15 22 * * *'
+    - cron: '30 23 * * *'
+    - cron: '15 3 * * *'
+    - cron: '0 7 * * *'
+    - cron: '15 12 * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update public market data
+        run: python3 scripts/update_market.py
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Prepare public files
+        run: |
+          mkdir -p public
+          cp index.html sw.js manifest.json icon.svg market.json public/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
