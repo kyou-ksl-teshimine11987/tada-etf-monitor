@@ -26,6 +26,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Update public market data
+        env:
+          ALLOW_SOX_PUBLICATION: ${{ vars.ALLOW_SOX_PUBLICATION }}
         run: python3 scripts/update_market.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
